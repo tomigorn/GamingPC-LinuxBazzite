@@ -4,8 +4,8 @@ After=pipewire.service wireplumber.service
 PartOf=pipewire.service
 
 [Service]
-Environment=SPEAKER_KEEPALIVE_FREQ=20
-Environment=SPEAKER_KEEPALIVE_AMPLITUDE=0.02
+Environment=SPEAKER_KEEPALIVE_FREQ=19000
+Environment=SPEAKER_KEEPALIVE_AMPLITUDE=0.01
 ExecStart=%h/.local/bin/speaker-keepalive
 Restart=on-failure
 

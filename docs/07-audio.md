@@ -59,12 +59,13 @@ The Logitech Z337 speakers are on the base station's line-out, which only plays 
 
 | Headset (base station status byte 15) | Tone |
 |---|---|
-| offline (`0x01`) | on: 20 Hz sine, amplitude 0.02, straight into the Arctis sink (not through the Sonar EQs) |
+| offline (`0x01`) | on: 19 kHz sine, amplitude 0.01, straight into the Arctis sink (not through the Sonar EQs) |
 | online, charging, unknown, unreadable | off |
 
 - Reacts within about a second: the base station sends a HID report when the headset switches, plus a fallback check every 10 s. ~0 % CPU (one second of tone is precomputed and looped, so whole-number Hz only). Needs hidraw access, see [USB peripherals](06-usb-peripherals.md#battery-widget).
 - Shows up as stream "Speaker keep-alive" in the volume mixer.
 - Tray icon (widget `org.kde.plasma.speakerkeepalive`): speaker = tone on, headset = tone off, warning = service stopped or base station unreadable. The state is the file name `/run/user/1000/speaker-keepalive.<state>`; the widget watches the folder (inotify), so no polling and no spawned processes.
+- Tone history: 20 Hz at 0.02 (2026-11-08) was not enough: the speakers still slept and swallowed the first seconds of a video (2026-11-14). 19 kHz at 0.01 (a common Linux-forum tip): above most adults' hearing, but some younger people and pets can hear it.
 - Tune with `SPEAKER_KEEPALIVE_FREQ` / `SPEAKER_KEEPALIVE_AMPLITUDE` in the unit, then `systemctl --user restart speaker-keepalive`.
 - Log: `journalctl --user -u speaker-keepalive`. Tests: `python3 -m unittest tests/test_speaker_keepalive.py`.
 
