@@ -65,8 +65,9 @@ The Logitech Z337 speakers are on the base station's line-out, which only plays 
 - Reacts within about a second: the base station sends a HID report when the headset switches, plus a fallback check every 10 s. ~0 % CPU (one second of tone is precomputed and looped, so whole-number Hz only). Needs hidraw access, see [USB peripherals](06-usb-peripherals.md#battery-widget).
 - Shows up as stream "Speaker keep-alive" in the volume mixer.
 - Tray icon (widget `org.kde.plasma.speakerkeepalive`): speaker = tone on, headset = tone off, warning = service stopped or base station unreadable. The state is the file name `/run/user/1000/speaker-keepalive.<state>`; the widget watches the folder (inotify), so no polling and no spawned processes.
-- Tone history: 20 Hz at 0.02 (2026-11-08) was not enough: the speakers still slept and swallowed the first seconds of a video (2026-11-14). 19 kHz at 0.01 (a common Linux-forum tip): speakers still went to sleep (2026-11-15). Test with the sleeping speakers: a 19 kHz ladder of 2–12% woke them, so 0.12 now. Above most adults' hearing, but some younger people and pets can hear it. Test tool: play the ladder while they sleep, listen for them to come on.
+- Tone history: 20 Hz at 0.02 (2026-11-08) was not enough: the speakers still slept and swallowed the first seconds of a video (2026-11-14). 19 kHz at 0.01 (a common Linux-forum tip): speakers still went to sleep (2026-11-15). Test with the sleeping speakers: a 19 kHz ladder of 2–12% woke them, so 0.12 now, works (2026-11-15). Above most adults' hearing, but some younger people and pets can hear it. To retune: play rising levels while the speakers sleep and find the lowest that wakes them.
 - Tune with `SPEAKER_KEEPALIVE_FREQ` / `SPEAKER_KEEPALIVE_AMPLITUDE` in the unit, then `systemctl --user restart speaker-keepalive`.
+- Updates: needs only Python's standard library and `pw-cat`/`pw-dump` (`pipewire-utils`), both from the Bazzite image, so the normal Bazzite update keeps it current. No container, nothing to rebuild.
 - Log: `journalctl --user -u speaker-keepalive`. Tests: `python3 -m unittest tests/test_speaker_keepalive.py`.
 
 ## System sounds volume
