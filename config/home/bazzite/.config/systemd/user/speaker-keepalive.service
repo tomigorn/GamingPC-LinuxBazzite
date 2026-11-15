@@ -5,7 +5,7 @@ PartOf=pipewire.service
 
 [Service]
 Environment=SPEAKER_KEEPALIVE_FREQ=19000
-Environment=SPEAKER_KEEPALIVE_AMPLITUDE=0.01
+Environment=SPEAKER_KEEPALIVE_AMPLITUDE=0.12
 ExecStart=%h/.local/bin/speaker-keepalive
 Restart=on-failure
 
