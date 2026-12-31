@@ -4,13 +4,14 @@ ConditionPathExists=%h/.config/rclone/rclone.conf
 
 [Service]
 Type=notify
+TimeoutStartSec=infinity
 RuntimeDirectory=nextcloud-mount
 RuntimeDirectoryMode=0700
 ExecStartPre=-/usr/bin/fusermount3 -uzq /mnt/Secondary/Nextcloud
 ExecStartPre=/usr/bin/test -d /mnt/Secondary/Nextcloud
 ExecStart=/home/linuxbrew/.linuxbrew/bin/rclone mount nextcloud: /mnt/Secondary/Nextcloud \
     --vfs-cache-mode full \
-    --cache-dir /mnt/Secondary/.nextcloud-cache \
+    --cache-dir %h/.cache/nextcloud \
     --vfs-cache-max-size 50G \
     --vfs-cache-max-age 720h \
     --dir-cache-time 8760h \

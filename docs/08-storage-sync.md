@@ -75,7 +75,7 @@ Customisations:
 | Mount | [`nextcloud-mount.service`](../config/home/bazzite/.config/systemd/user/nextcloud-mount.service) |
 | List refresh | [`nextcloud-list-refresh`](../config/home/bazzite/.local/bin/nextcloud-list-refresh) + `.timer` |
 | Login | `~/.config/rclone/rclone.conf` (**not** in this repo), written by [`nextcloud-login`](../config/home/bazzite/.local/bin/nextcloud-login) |
-| Cache | `/mnt/Secondary/.nextcloud-cache`, max 50 GB on disk |
+| Cache | `~/.cache/nextcloud`, max 50 GB on disk. Holds saved files until they are uploaded: never delete it while `rclone rc --unix-socket $XDG_RUNTIME_DIR/nextcloud-mount/rc.sock vfs/queue` lists any |
 
 All in the Bazzite terminal:
 

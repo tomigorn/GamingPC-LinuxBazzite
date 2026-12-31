@@ -5,7 +5,7 @@ Status: 🔨 running against the real Nextcloud. Open: NAS goes to sleep, logout
 ## What it does
 
 - The self-hosted Nextcloud shows up as a normal folder, `/mnt/Secondary/Nextcloud`, mounted at login.
-- Nothing is copied up front. A file is downloaded when it is opened and stays cached on `Secondary`.
+- Nothing is copied up front. A file is downloaded when it is opened and stays cached on this PC.
 - The NAS sleeps when idle. Mounting and browsing the list don't wake it, opening a file that isn't downloaded yet does (~2 min). Exception: after a PC restart the list is empty until the NAS has been awake, so the first open of the folder wakes it.
 - The list refreshes within a minute of the NAS waking, then hourly while it is awake. In between no requests are sent, so the NAS can go back to sleep.
 
@@ -16,17 +16,19 @@ Status: 🔨 running against the real Nextcloud. Open: NAS goes to sleep, logout
 | Tool | `rclone mount` over WebDAV, from Homebrew |
 | Start | systemd user service, `Type=notify` |
 | Mount point | `/mnt/Secondary/Nextcloud` |
-| Cache | `/mnt/Secondary/.nextcloud-cache`, max 50 GB on disk, files unused for 30 days are dropped |
+| Cache | `~/.cache/nextcloud`, max 50 GB on disk, files unused for 30 days are dropped |
 | Login | Nextcloud app password in `~/.config/rclone/rclone.conf` (`0600`, not in this repo) |
 | Key options | `--vfs-cache-mode full`, `--low-level-retries 200` (waits out the boot), `--dir-cache-time 8760h` (keeps the list), `--disable About` (free-space checks never reach the NAS) |
 | List refresh | user timer, every minute: asks the wake service on fastpi whether the NAS is up (never wakes it), then `rclone rc vfs/refresh` |
 
-Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDAV in Dolphin (no file cache on `Secondary`).
+Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDAV in Dolphin (no file cache).
 
 ## Limits
 
 - After a PC restart even cached files need the NAS awake once.
 - Dolphin thumbnails download every previewable file in the opened folder (2026-12-31: 9 of 9 files), which also wakes the NAS.
+- After a restart with files still waiting to be uploaded, the folder only appears once each of them has been checked: hours with 63,000 small files (2026-12-31). Unpack big archives elsewhere and copy the result in portions.
+- Large copies sit in the cache on the Linux drive until uploaded, also above the 50 GB limit.
 - While the NAS boots, the window looks stuck for up to ~2 min.
 - Changes made elsewhere show up after the next list refresh. Until then a file changed elsewhere can open cut off; don't save it in that state.
 - The same file edited here and elsewhere: the last save wins, older versions are in Nextcloud's version history.
@@ -61,4 +63,5 @@ Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDA
 - 2026-12-31: no permanent offline copy; files are downloaded as they are used.
 - 2026-12-31: starting the PC does not wake the NAS.
 - 2026-12-31: the file list stays visible with the NAS asleep; empty after a PC restart is fine. Nextcloud's virtual files (list survives a restart) are experimental on Linux and need the polling client.
+- 2026-12-31: cache moved from `Secondary` to the Linux drive: NTFS refuses names ending in a space or dot. No start time limit for the mount: the default 45 s killed it in a loop.
 - 2026-12-31: Dolphin thumbnails stay on, although they download files: the whole Nextcloud is only 4.6 GB on the server.
