@@ -1,6 +1,6 @@
 # Nextcloud on demand
 
-Status: 🔨 running against the real Nextcloud. Open: thumbnails, NAS goes to sleep, logout/login and reboot.
+Status: 🔨 running against the real Nextcloud. Open: NAS goes to sleep, logout/login and reboot.
 
 ## What it does
 
@@ -52,7 +52,7 @@ Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDA
 1. After login the folder is mounted and the NAS is still asleep.
 2. Opening the folder in Dolphin right after a PC restart wakes the NAS and lists the files without an error; later the list shows with the NAS asleep.
 3. A file opened there appears in the cache; one saved there appears in the web UI.
-4. With the folder closed, the NAS goes to sleep by itself. In particular: free-space checks, thumbnails and the file indexer don't wake it.
+4. With the folder closed, the NAS goes to sleep by itself. In particular: free-space checks and the file indexer don't wake it.
 5. Still works after a logout/login and a reboot.
 6. Unit file copied to `config/`, [Storage and sync](../08-storage-sync.md) covers status and removal.
 
@@ -61,3 +61,4 @@ Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDA
 - 2026-12-31: no permanent offline copy; files are downloaded as they are used.
 - 2026-12-31: starting the PC does not wake the NAS.
 - 2026-12-31: the file list stays visible with the NAS asleep; empty after a PC restart is fine. Nextcloud's virtual files (list survives a restart) are experimental on Linux and need the polling client.
+- 2026-12-31: Dolphin thumbnails stay on, although they download files: the whole Nextcloud is only 4.6 GB on the server.

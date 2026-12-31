@@ -8,7 +8,7 @@
 
 ## Open questions
 
-- Nextcloud: keep Dolphin thumbnails? With them, opening a folder downloads all its previewable files and wakes the NAS; without them, only opened files are downloaded. The switch may apply to other folders too.
+None.
 
 ## By hand
 
