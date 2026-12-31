@@ -9,7 +9,7 @@
 
 ## Open questions
 
-- Nextcloud tray: is the [spec](specs/nextcloud-tray.md) OK to build? It shows whether the NAS is awake, what still has to be uploaded and what is cached. Not included: a "downloaded" mark on each file in Dolphin, which needs a separate plugin.
+None.
 
 ## By hand
 

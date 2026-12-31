@@ -1,6 +1,6 @@
 # Nextcloud tray icon
 
-Status: 📋 spec, waiting for OK. Belongs to the [Nextcloud mount](nextcloud-mount.md), same style as the OneDrive tray.
+Status: 📋 OK given, built after the mount's cache has moved. Belongs to the [Nextcloud mount](nextcloud-mount.md), same style as the OneDrive tray.
 
 ## States
 
@@ -42,3 +42,7 @@ One notification per problem, and one when a long upload has finished.
 3. A failing upload shows as a problem within a few minutes (the zip block of 2026-12-31 went unnoticed).
 4. Every menu entry works; it starts after login.
 5. Docs and `config/` copy updated.
+
+## Decisions
+
+- 2026-12-31: built as written, without the per-file mark in Dolphin.
