@@ -1,13 +1,13 @@
 # Nextcloud on demand
 
-Status: 📋 spec, waiting for OK. Nothing is installed yet.
+Status: 🔨 installed and tested against a local server, waiting for the app password and the check against the real Nextcloud.
 
 ## What it does
 
 - The self-hosted Nextcloud shows up as a normal folder, `/mnt/Secondary/Nextcloud`, mounted at login.
 - Nothing is copied up front. A file is downloaded when it is opened and stays cached on `Secondary`.
-- The NAS sleeps when idle. Mounting must not wake it, opening the folder does. The first open waits for the boot (~2 min), then shows the files.
-- With the folder unused, no requests are sent and the NAS goes back to sleep.
+- The NAS sleeps when idle. Mounting and browsing the list don't wake it, opening a file that isn't downloaded yet does (~2 min). Exception: after a PC restart the list is empty until the NAS has been awake, so the first open of the folder wakes it.
+- The list refreshes within a minute of the NAS waking, then hourly while it is awake. In between no requests are sent, so the NAS can go back to sleep.
 
 ## How
 
@@ -18,15 +18,17 @@ Status: 📋 spec, waiting for OK. Nothing is installed yet.
 | Mount point | `/mnt/Secondary/Nextcloud` |
 | Cache | `/mnt/Secondary/.nextcloud-cache`, max 50 GB on disk, files unused for 30 days are dropped |
 | Login | Nextcloud app password in `~/.config/rclone/rclone.conf` (`0600`, not in this repo) |
-| Key options | `--vfs-cache-mode full`, `--low-level-retries 200` (waits out the boot), `--dir-cache-time 5m` |
+| Key options | `--vfs-cache-mode full`, `--low-level-retries 200` (waits out the boot), `--dir-cache-time 8760h` (keeps the list), `--disable About` (free-space checks never reach the NAS) |
+| List refresh | user timer, every minute: asks the wake service on fastpi whether the NAS is up (never wakes it), then `rclone rc vfs/refresh` |
 
 Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDAV in Dolphin (no file cache on `Secondary`).
 
 ## Limits
 
-- NAS off: a folder listing is only kept for 5 minutes. After that, or after a reboot, even cached files need the NAS awake.
+- After a PC restart even cached files need the NAS awake once.
 - While the NAS boots, the window looks stuck for up to ~2 min.
-- Changes made elsewhere show up after up to 5 min.
+- Changes made elsewhere show up after the next list refresh. Until then a file changed elsewhere can open cut off; don't save it in that state.
+- The same file edited here and elsewhere: the last save wins, older versions are in Nextcloud's version history.
 - A file saved while the NAS is off is kept in the cache and uploaded once it is up.
 
 ## Tested before the build (2026-12-31, rclone 1.76.1, local test server)
@@ -39,11 +41,14 @@ Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDA
 | Same after a remount | fails until the server is back |
 | File written while the server is down | uploaded when it is back |
 | Mount point and cache on NTFS (`ntfs3`) | works |
+| Mount and free-space check | no request sent |
+| List refresh, then server off | never-opened folders still listed |
+| Service restart, crash, restart while the folder is in use | mounted again |
 
 ## Done-list
 
 1. After login the folder is mounted and the NAS is still asleep.
-2. Opening the folder in Dolphin wakes the NAS and lists the files without an error.
+2. Opening the folder in Dolphin right after a PC restart wakes the NAS and lists the files without an error; later the list shows with the NAS asleep.
 3. A file opened there appears in the cache; one saved there appears in the web UI.
 4. With the folder closed, the NAS goes to sleep by itself. In particular: free-space checks, thumbnails and the file indexer don't wake it.
 5. Still works after a logout/login and a reboot.
@@ -52,4 +57,5 @@ Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDA
 ## Decisions
 
 - 2026-12-31: no permanent offline copy; files are downloaded as they are used.
-- 2026-12-31: opening the folder wakes the NAS, starting the PC does not.
+- 2026-12-31: starting the PC does not wake the NAS.
+- 2026-12-31: the file list stays visible with the NAS asleep; empty after a PC restart is fine. Nextcloud's virtual files (list survives a restart) are experimental on Linux and need the polling client.

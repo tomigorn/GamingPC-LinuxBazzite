@@ -65,6 +65,7 @@ Steam, Lutris, the Bazzite Portal, Bazzite Updater, Konsole, Dolphin and the res
 | Formula | Why |
 |---|---|
 | `onedrive-cli` | OneDrive sync, runs as a service, see [Storage](08-storage-sync.md) |
+| `rclone` | Nextcloud folder, see [Storage](08-storage-sync.md#nextcloud) |
 | `bbrew` | TUI for Homebrew |
 
 Everything else in `brew list` is a dependency of these.

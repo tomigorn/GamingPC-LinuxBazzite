@@ -1,0 +1,26 @@
+[Unit]
+Description=Nextcloud as an on-demand folder on Secondary
+ConditionPathExists=%h/.config/rclone/rclone.conf
+
+[Service]
+Type=notify
+RuntimeDirectory=nextcloud-mount
+RuntimeDirectoryMode=0700
+ExecStartPre=-/usr/bin/fusermount3 -uzq /mnt/Secondary/Nextcloud
+ExecStartPre=/usr/bin/test -d /mnt/Secondary/Nextcloud
+ExecStart=/home/linuxbrew/.linuxbrew/bin/rclone mount nextcloud: /mnt/Secondary/Nextcloud \
+    --vfs-cache-mode full \
+    --cache-dir /mnt/Secondary/.nextcloud-cache \
+    --vfs-cache-max-size 50G \
+    --vfs-cache-max-age 720h \
+    --dir-cache-time 8760h \
+    --low-level-retries 200 \
+    --disable About \
+    --rc --rc-no-auth --rc-addr unix://%t/nextcloud-mount/rc.sock
+ExecStop=/usr/bin/fusermount3 -uz /mnt/Secondary/Nextcloud
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

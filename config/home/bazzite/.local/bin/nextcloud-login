@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Asks for the WebDAV address, login name and app password, and stores them for the mount.
+set -euo pipefail
+rclone=/home/linuxbrew/.linuxbrew/bin/rclone
+read -rp 'WebDAV address (Nextcloud: Files > Files settings > WebDAV): ' url
+[[ $url == https://*/remote.php/dav/files/?* ]] || { echo 'Must look like https://.../remote.php/dav/files/<user>' >&2; exit 1; }
+read -rp 'Username shown next to the new app password: ' user
+read -rsp 'App password (stays hidden): ' pass; echo
+[[ -n $user && -n $pass ]] || { echo 'Username and app password are both needed' >&2; exit 1; }
+pass=$("$rclone" obscure - <<<"$pass")
+umask 077
+"$rclone" config create nextcloud webdav url="$url" vendor=nextcloud user="$user" pass="$pass" --no-obscure >/dev/null
+echo 'Checking the login. If the NAS is asleep this takes about 2 minutes ...'
+"$rclone" lsd nextcloud: --low-level-retries 200 >/dev/null
+systemctl --user restart nextcloud-mount.service
+echo 'Login works, the folder is mounted: /mnt/Secondary/Nextcloud'

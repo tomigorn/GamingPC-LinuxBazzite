@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh the Nextcloud file list while the NAS is awake
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/nextcloud-list-refresh
+TimeoutStartSec=10min
+LogLevelMax=notice

@@ -8,7 +8,7 @@ Everything is updated with one click in **Bazzite Updater**, from the start menu
 |---|---|
 | Bazzite OS image (+ layered packages) | `uupd`, step *System*. Applied on next reboot |
 | Flatpaks, system and user | `uupd`, steps *Flatpak* and *User Flatpak* |
-| Homebrew (`onedrive-cli`, `bbrew`) | `uupd`, step *Brew* |
+| Homebrew (`onedrive-cli`, `rclone`, `bbrew`) | `uupd`, step *Brew* |
 | Distrobox containers (`vscode`) | `uupd`, step *Distrobox* (`dnf upgrade` inside) |
 | PDFsam Basic, HeadsetControl (tarball/source installs) | `pdfsam-update`, `headsetcontrol-update` via [`update-extras`](../config/home/bazzite/.local/bin/update-extras), see below |
 | Podman images of the quadlets (qBittorrent, gluetun) | `update-extras`: `podman pull` + prune dangling. `podman auto-update` would only touch *running* containers, and this stack runs on demand |

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Refreshes the file list once per NAS wake, then hourly. The status URL never wakes the NAS.
+set -euo pipefail
+status_url=${STATUS_URL:-http://192.168.1.2:9002/status}
+rclone=${RCLONE:-/home/linuxbrew/.linuxbrew/bin/rclone}
+dir=${XDG_RUNTIME_DIR:?}/nextcloud-mount
+stamp=$dir/refreshed
+
+[[ -S $dir/rc.sock ]] || exit 0
+status=$(curl -fsS -m 5 "$status_url" 2>/dev/null) || exit 0
+if [[ $status != *'"up": true'* ]]; then
+  rm -f "$stamp"
+  exit 0
+fi
+[[ -z $(find "$stamp" -mmin -60 2>/dev/null) ]] || exit 0
+
+result=$("$rclone" rc --unix-socket "$dir/rc.sock" --timeout 9m vfs/refresh recursive=true)
+[[ $result == *'"": "OK"'* ]] || { echo "refresh failed: $result" >&2; exit 1; }
+touch "$stamp"

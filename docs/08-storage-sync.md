@@ -8,6 +8,7 @@
 | `/mnt/Secondary` | ~1.4 TB NTFS data partition (`nvme1n1p4`): movies, downloads |
 | `/mnt/mouse` | Samba share from `fastpi` (Raspberry Pi in the homelab) |
 | `~/OneDrive` | OneDrive sync (~78 GB) |
+| `/mnt/Secondary/Nextcloud` | Nextcloud, files download when opened |
 
 Both extra mounts are single lines in `/etc/fstab` (which persists, see [System](01-system.md)). Excerpt: [`config/etc/fstab.excerpt`](../config/etc/fstab.excerpt).
 
@@ -64,3 +65,35 @@ Customisations:
 - **Tray icon**: a small self-written indicator, [`onedrive-tray`](../config/home/bazzite/.local/share/onedrive-tray/) (README inside). It only reads the service's log and never touches the sync itself. Autostarts via `~/.config/autostart/onedrive-tray.desktop`.
 
 **Known warning:** *"number of objects stored online exceeds Microsoft OneDrive's recommended limit"*. The account has ~358k files and folders online (limit ~300k). It's about the **count**, not space. Sync keeps working. The real fix is archiving trees with many small files (old study/code folders). `sync_list` doesn't help, since it only changes what is downloaded.
+
+## Nextcloud
+
+`rclone mount` over WebDAV as a user service. Files download when opened; the list stays visible while the NAS sleeps. Behaviour and limits: [spec](specs/nextcloud-mount.md).
+
+| What | Where |
+|---|---|
+| Mount | [`nextcloud-mount.service`](../config/home/bazzite/.config/systemd/user/nextcloud-mount.service) |
+| List refresh | [`nextcloud-list-refresh`](../config/home/bazzite/.local/bin/nextcloud-list-refresh) + `.timer` |
+| Login | `~/.config/rclone/rclone.conf` (**not** in this repo), written by [`nextcloud-login`](../config/home/bazzite/.local/bin/nextcloud-login) |
+| Cache | `/mnt/Secondary/.nextcloud-cache`, max 50 GB on disk |
+
+All in the Bazzite terminal:
+
+```bash
+# install: brew install rclone, copy the files above, then
+mkdir -p /mnt/Secondary/Nextcloud
+systemctl --user daemon-reload
+systemctl --user enable nextcloud-mount.service
+systemctl --user enable --now nextcloud-list-refresh.timer
+nextcloud-login          # first create the app login in Nextcloud, Personal settings > Security
+
+# status
+systemctl --user status nextcloud-mount
+journalctl --user -u nextcloud-mount -u nextcloud-list-refresh -e
+
+# remove (first check that saved files have been uploaded, then revoke the app password)
+systemctl --user disable --now nextcloud-mount.service nextcloud-list-refresh.timer
+brew uninstall rclone
+```
+
+Test: `bash tests/test-nextcloud-list-refresh.sh`.
