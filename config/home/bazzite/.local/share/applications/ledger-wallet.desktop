@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Ledger Wallet
+GenericName=Crypto Wallet Manager
+Comment=Ledger Wallet - Desktop
+Exec=/home/bazzite/.local/opt/ledger-wallet/ledger-wallet.AppImage %U
+Icon=ledger-live-desktop
+Terminal=false
+Categories=Finance;Office;
+MimeType=x-scheme-handler/ledgerlive;x-scheme-handler/ledgerwallet;
+Keywords=ledger;crypto;bitcoin;

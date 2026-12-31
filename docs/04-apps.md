@@ -75,6 +75,7 @@ Everything else in `brew list` is a dependency of these.
 | App | Where |
 |---|---|
 | PDFsam Basic | `~/.local/opt/pdfsam`, see below |
+| Ledger Wallet | `~/.local/opt/ledger-wallet`, updates itself, see below |
 | headsetcontrol | `~/.local/bin/headsetcontrol`, updated by `headsetcontrol-update`, see [Updates](03-updates.md) and [USB peripherals](06-usb-peripherals.md) |
 
 ---
@@ -104,6 +105,29 @@ gpg --export 640D1DF51837142D026B0A191C144474400E1619 > ~/.local/share/pdfsam/si
 - **Updates**: `~/.local/bin/pdfsam-update`, run by the Bazzite Updater, see [Updates](03-updates.md).
 
 PDFsam can't make a PDF from images. For photos → PDF use PDF Arranger, or `magick a.jpg b.jpg out.pdf`.
+
+## Ledger Wallet
+
+Formerly Ledger Live. Not on Flathub; the official AppImage from `download.live.ledger.com`. Search results are full of fake copies, so check the signature:
+
+```bash
+V=4.32.1
+F=ledger-live-desktop-$V
+curl -fO https://download.live.ledger.com/$F-linux-x86_64.AppImage
+curl -fO https://resources.live.ledger.app/public_resources/signatures/$F.sha512sum
+curl -fO https://resources.live.ledger.app/public_resources/signatures/$F.sha512sum.sig
+
+# ledger.pem: the public key in apps/ledger-live-desktop/src/main/updater/ledger-pubkey.ts of github.com/LedgerHQ/ledger-live
+openssl dgst -sha256 -verify ledger.pem -signature $F.sha512sum.sig $F.sha512sum
+sha512sum --ignore-missing -c $F.sha512sum
+
+install -Dm755 $F-linux-x86_64.AppImage ~/.local/opt/ledger-wallet/ledger-wallet.AppImage
+```
+
+- **Launcher**: [`ledger-wallet.desktop`](../config/home/bazzite/.local/share/applications/ledger-wallet.desktop). The file name matches the window's app_id, so keep it.
+- **Icons**: from the AppImage (`--appimage-extract`), copied to `~/.local/share/icons/hicolor/<size>/apps/ledger-live-desktop.png`.
+- **Updates**: the app updates itself and checks the signature. Keep the AppImage's file name without a version, so the launcher still finds it.
+- **USB access**: covered by [`70-hidraw-uaccess.rules`](06-usb-peripherals.md), Ledger's own udev script is not needed.
 
 ## Brave: Teams as an app
 

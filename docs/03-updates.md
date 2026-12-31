@@ -11,6 +11,7 @@ Everything is updated with one click in **Bazzite Updater**, from the start menu
 | Homebrew (`onedrive-cli`, `rclone`, `bbrew`) | `uupd`, step *Brew* |
 | Distrobox containers (`vscode`) | `uupd`, step *Distrobox* (`dnf upgrade` inside) |
 | PDFsam Basic, HeadsetControl (tarball/source installs) | `pdfsam-update`, `headsetcontrol-update` via [`update-extras`](../config/home/bazzite/.local/bin/update-extras), see below |
+| Ledger Wallet (AppImage) | updates itself, see [Apps](04-apps.md#ledger-wallet) |
 | Podman images of the quadlets (qBittorrent, gluetun) | `update-extras`: `podman pull` + prune dangling. `podman auto-update` would only touch *running* containers, and this stack runs on demand |
 | Firmware | **not** updated, only reported. Run `fwupdmgr update` yourself |
 
