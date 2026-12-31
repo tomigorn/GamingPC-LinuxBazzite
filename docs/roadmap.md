@@ -8,10 +8,10 @@
 
 ## Open questions
 
-None.
+- Nextcloud: keep Dolphin thumbnails? With them, opening a folder downloads all its previewable files and wakes the NAS; without them, only opened files are downloaded. The switch may apply to other folders too.
 
 ## By hand
 
-- ✋ Nextcloud web UI, Personal settings → Security: create an app password for this PC, then run `~/.local/bin/nextcloud-login` in the Bazzite terminal. The mount can't use the SSO login.
+- ✋ This PC: log out and in, later reboot, then open `/mnt/Secondary/Nextcloud`: proves the mount comes back by itself.
 
 ## Done

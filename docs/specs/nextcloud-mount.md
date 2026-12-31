@@ -1,6 +1,6 @@
 # Nextcloud on demand
 
-Status: 🔨 installed and tested against a local server, waiting for the app password and the check against the real Nextcloud.
+Status: 🔨 running against the real Nextcloud. Open: thumbnails, NAS goes to sleep, logout/login and reboot.
 
 ## What it does
 
@@ -26,6 +26,7 @@ Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDA
 ## Limits
 
 - After a PC restart even cached files need the NAS awake once.
+- Dolphin thumbnails download every previewable file in the opened folder (2026-12-31: 9 of 9 files), which also wakes the NAS.
 - While the NAS boots, the window looks stuck for up to ~2 min.
 - Changes made elsewhere show up after the next list refresh. Until then a file changed elsewhere can open cut off; don't save it in that state.
 - The same file edited here and elsewhere: the last save wins, older versions are in Nextcloud's version history.
@@ -43,6 +44,7 @@ Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDA
 | Mount point and cache on NTFS (`ntfs3`) | works |
 | Mount and free-space check | no request sent |
 | List refresh, then server off | never-opened folders still listed |
+| Real Nextcloud: list, upload, delete, refresh | works |
 | Service restart, crash, restart while the folder is in use | mounted again |
 
 ## Done-list
