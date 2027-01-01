@@ -1,6 +1,6 @@
 # Nextcloud on demand
 
-Status: 🔨 running against the real Nextcloud. Open: NAS goes to sleep, logout/login and reboot.
+Status: 🔨 running against the real Nextcloud. Mount after a reboot checked 2027-01-01. Open: NAS goes to sleep.
 
 ## What it does
 
@@ -29,6 +29,7 @@ Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDA
 - Dolphin thumbnails download every previewable file in the opened folder (2026-12-31: 9 of 9 files), which also wakes the NAS.
 - After a restart with files still waiting to be uploaded, the folder only appears once each of them has been checked: hours with 63,000 small files (2026-12-31). Unpack big archives elsewhere and copy the result in portions.
 - Large copies sit in the cache on the Linux drive until uploaded, also above the 50 GB limit.
+- Shutting down during an upload leaves its parts on the server. They count as a running upload, so the NAS stays awake until Nextcloud's daily cleanup removes them, a day or more later (seen 2026-12-31 to 2027-01-01).
 - While the NAS boots, the window looks stuck for up to ~2 min.
 - Changes made elsewhere show up after the next list refresh. Until then a file changed elsewhere can open cut off; don't save it in that state.
 - The same file edited here and elsewhere: the last save wins, older versions are in Nextcloud's version history.
