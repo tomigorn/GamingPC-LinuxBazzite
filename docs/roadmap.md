@@ -9,7 +9,7 @@
 
 ## Open questions
 
-- Nextcloud: what happens to the 63,407 unpacked Takeout files (42.1 GB on disk) in the old cache `/mnt/Secondary/.nextcloud-cache`? They are not on the server, the original zips are. Upload them in the background, move them to a normal folder on `Secondary`, or delete them. Don't delete the old cache before this is decided.
+- Nextcloud: delete the old cache `/mnt/Secondary/.nextcloud-cache` (42 GB on the SSD)? Its 65,879 unpacked Takeout files match the zips by checksum and are all on the server since 2027-01-02. Recommended: only once a second backup outside the NAS exists.
 
 ## By hand
 

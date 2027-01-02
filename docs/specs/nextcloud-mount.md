@@ -1,6 +1,6 @@
 # Nextcloud on demand
 
-Status: 🔨 running against the real Nextcloud. Mount after a reboot checked 2027-01-01. Open: NAS goes to sleep.
+Status: 🔨 running against the real Nextcloud. Mount after a reboot checked 2027-01-01. NAS sleep and cold start checked 2027-01-02. Open: PC restart while the NAS is asleep.
 
 ## What it does
 
@@ -49,6 +49,9 @@ Not chosen: the desktop client (polls every 30 s, keeps the NAS awake) and WebDA
 | List refresh, then server off | never-opened folders still listed |
 | Real Nextcloud: list, upload, delete, refresh | works |
 | Service restart, crash, restart while the folder is in use | mounted again |
+| Real NAS, mount running and unused (2027-01-02) | asleep after about 15 min idle, still asleep 80 min later |
+| NAS asleep: listing 67,068 files, `df`, `stat` | NAS stays asleep |
+| NAS asleep: opening a 3 MB photo that is not downloaded | NAS wakes, photo opens after 108 s with the right checksum |
 
 ## Done-list
 
